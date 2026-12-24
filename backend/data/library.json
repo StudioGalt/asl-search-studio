@@ -1,0 +1,426 @@
+{
+  "videos": [
+    {
+      "id": "demo_townhall_2026",
+      "title": "Deaf Community Town Hall: Parking, Interpreters & Spring Registration",
+      "description": "Monthly community update covering downtown event parking validation, how to request ASL interpreters for city meetings, and spring workshop registration deadlines.",
+      "signer": "Maya Chen (Community Lead)",
+      "attribution": "Built-in demo placeholder fixture (ASL Search Studio)",
+      "license": "Demo Fixture",
+      "source_type": "demo",
+      "source_url": null,
+      "media_url": "/media/demo/demo_townhall_2026.mp4",
+      "thumbnail_url": "/thumbnails/demo_townhall_2026.jpg",
+      "duration_seconds": 120.0,
+      "model": "iris.5.gaze",
+      "status": "completed",
+      "sign_speak_job_id": null,
+      "error_message": null,
+      "overall_confidence": 0.906,
+      "translation": "Hello everyone, welcome to our monthly Deaf community town hall update. First, let's talk about where to leave your car when visiting the downtown civic center. Free garage parking validation is available at the main lobby kiosk if you arrive before 6 PM. Overflow surface lots on Oak Street are also open all weekend with accessible shuttle vans. Next topic: requesting live ASL interpreters or VRI access for public city hearings. Please submit interpreter requests at least 48 hours ahead through the accessibility portal. For urgent clinic or emergency room visits, 24/7 on-demand interpreting tablets remain free of charge. Now for our spring ASL storytelling and tech workshops: online enrollment opens this Monday. The final registration cutoff is Friday, January 15th at midnight, and youth seats are completely free. If you have questions about scholarships or volunteering, send a video message or email our team anytime.",
+      "segments": [
+        {
+          "id": "seg_1",
+          "start_time": 0.5,
+          "end_time": 9.2,
+          "text": "Hello everyone, welcome to our monthly Deaf community town hall update.",
+          "confidence": 0.96,
+          "edited": false
+        },
+        {
+          "id": "seg_2",
+          "start_time": 9.6,
+          "end_time": 20.4,
+          "text": "First, let's talk about where to leave your car when visiting the downtown civic center.",
+          "confidence": 0.94,
+          "edited": false
+        },
+        {
+          "id": "seg_3",
+          "start_time": 20.8,
+          "end_time": 31.5,
+          "text": "Free garage parking validation is available at the main lobby kiosk if you arrive before 6 PM.",
+          "confidence": 0.91,
+          "edited": false
+        },
+        {
+          "id": "seg_4",
+          "start_time": 32.0,
+          "end_time": 42.1,
+          "text": "Overflow surface lots on Oak Street are also open all weekend with accessible shuttle vans.",
+          "confidence": 0.89,
+          "edited": false
+        },
+        {
+          "id": "seg_5",
+          "start_time": 43.2,
+          "end_time": 54.0,
+          "text": "Next topic: requesting live ASL interpreters or VRI access for public city hearings.",
+          "confidence": 0.95,
+          "edited": false
+        },
+        {
+          "id": "seg_6",
+          "start_time": 54.5,
+          "end_time": 65.8,
+          "text": "Please submit interpreter requests at least 48 hours ahead through the accessibility portal.",
+          "confidence": 0.82,
+          "edited": false
+        },
+        {
+          "id": "seg_7",
+          "start_time": 66.2,
+          "end_time": 77.4,
+          "text": "For urgent clinic or emergency room visits, 24/7 on-demand interpreting tablets remain free of charge.",
+          "confidence": 0.93,
+          "edited": false
+        },
+        {
+          "id": "seg_8",
+          "start_time": 78.8,
+          "end_time": 90.2,
+          "text": "Now for our spring ASL storytelling and tech workshops: online enrollment opens this Monday.",
+          "confidence": 0.95,
+          "edited": false
+        },
+        {
+          "id": "seg_9",
+          "start_time": 90.6,
+          "end_time": 102.5,
+          "text": "The final registration cutoff is Friday, January 15th at midnight, and youth seats are completely free.",
+          "confidence": 0.94,
+          "edited": false
+        },
+        {
+          "id": "seg_10",
+          "start_time": 103.0,
+          "end_time": 118.5,
+          "text": "If you have questions about scholarships or volunteering, send a video message or email our team anytime.",
+          "confidence": 0.77,
+          "edited": false
+        }
+      ],
+      "chapters": [
+        {
+          "id": "ch_1",
+          "title": "Weekend Accessible & Visiting",
+          "start_time": 0.5,
+          "end_time": 42.1,
+          "summary": "Hello everyone, welcome to our monthly Deaf community town hall update. First, let's talk about where to leave your car when visiting the downtown civic center.",
+          "keywords": [
+            "weekend",
+            "visiting",
+            "vans",
+            "validation",
+            "update"
+          ]
+        },
+        {
+          "id": "ch_2",
+          "title": "VRI Access & Visits",
+          "start_time": 43.2,
+          "end_time": 77.4,
+          "summary": "Next topic: requesting live ASL interpreters or VRI access for public city hearings. Please submit interpreter requests at least 48 hours ahead through the accessibility portal.",
+          "keywords": [
+            "vri",
+            "visits",
+            "urgent",
+            "topic",
+            "tablets"
+          ]
+        },
+        {
+          "id": "ch_3",
+          "title": "Youth Seats & Workshops",
+          "start_time": 78.8,
+          "end_time": 118.5,
+          "summary": "Now for our spring ASL storytelling and tech workshops: online enrollment opens this Monday. The final registration cutoff is Friday, January 15th at midnight, and youth seats are complet...",
+          "keywords": [
+            "youth",
+            "workshops",
+            "volunteering",
+            "video",
+            "tech"
+          ]
+        }
+      ],
+      "tags": [
+        "community",
+        "town hall",
+        "parking",
+        "registration",
+        "interpreters"
+      ],
+      "created_at": "2026-12-23T14:36:34.381689+00:00",
+      "updated_at": "2026-12-23T14:36:34.381689+00:00"
+    },
+    {
+      "id": "demo_tax_grants_asl",
+      "title": "Freelance Taxes, 1099 Deductions & Deaf Creator Grants Explained in ASL",
+      "description": "Plain-language ASL walkthrough of quarterly tax deadlines, studio equipment deductions, and arts/accessibility micro-grants for independent Deaf creators.",
+      "signer": "Marcus Rivera (CPA & Creator)",
+      "attribution": "Built-in demo placeholder fixture (ASL Search Studio)",
+      "license": "Demo Fixture",
+      "source_type": "demo",
+      "source_url": null,
+      "media_url": "/media/demo/demo_tax_grants_asl.mp4",
+      "thumbnail_url": "/thumbnails/demo_tax_grants_asl.jpg",
+      "duration_seconds": 105.0,
+      "model": "iris.5.gaze",
+      "status": "completed",
+      "sign_speak_job_id": null,
+      "error_message": null,
+      "overall_confidence": 0.92,
+      "translation": "Welcome back! Today we are breaking down freelance taxes and creator grants in clear ASL. If you earn freelance income with 1099 forms, remember that federal taxes are due quarterly, not only in April. Set aside roughly 25 percent of every client payment in a separate savings account so tax season never surprises you. Cameras, ring lights, backdrops, and editing software used for your ASL channel count as deductible business expenses. Keep digital receipts organized by month—especially for home studio space and high-speed internet bills. Next, let's cover community micro-grants supporting Deaf educators, filmmakers, and open-source builders. Most accessibility grants accept an ASL video pitch instead of a ten-page written essay—check the application checklist early. Spring grant applications close on February 1st, so draft your project budget and timeline this week.",
+      "segments": [
+        {
+          "id": "seg_1",
+          "start_time": 0.4,
+          "end_time": 10.0,
+          "text": "Welcome back! Today we are breaking down freelance taxes and creator grants in clear ASL.",
+          "confidence": 0.96,
+          "edited": false
+        },
+        {
+          "id": "seg_2",
+          "start_time": 10.5,
+          "end_time": 22.0,
+          "text": "If you earn freelance income with 1099 forms, remember that federal taxes are due quarterly, not only in April.",
+          "confidence": 0.93,
+          "edited": false
+        },
+        {
+          "id": "seg_3",
+          "start_time": 22.4,
+          "end_time": 34.2,
+          "text": "Set aside roughly 25 percent of every client payment in a separate savings account so tax season never surprises you.",
+          "confidence": 0.91,
+          "edited": false
+        },
+        {
+          "id": "seg_4",
+          "start_time": 35.0,
+          "end_time": 47.0,
+          "text": "Cameras, ring lights, backdrops, and editing software used for your ASL channel count as deductible business expenses.",
+          "confidence": 0.94,
+          "edited": false
+        },
+        {
+          "id": "seg_5",
+          "start_time": 47.6,
+          "end_time": 58.9,
+          "text": "Keep digital receipts organized by month—especially for home studio space and high-speed internet bills.",
+          "confidence": 0.81,
+          "edited": false
+        },
+        {
+          "id": "seg_6",
+          "start_time": 60.0,
+          "end_time": 72.5,
+          "text": "Next, let's cover community micro-grants supporting Deaf educators, filmmakers, and open-source builders.",
+          "confidence": 0.95,
+          "edited": false
+        },
+        {
+          "id": "seg_7",
+          "start_time": 73.0,
+          "end_time": 86.4,
+          "text": "Most accessibility grants accept an ASL video pitch instead of a ten-page written essay—check the application checklist early.",
+          "confidence": 0.92,
+          "edited": false
+        },
+        {
+          "id": "seg_8",
+          "start_time": 87.0,
+          "end_time": 103.2,
+          "text": "Spring grant applications close on February 1st, so draft your project budget and timeline this week.",
+          "confidence": 0.94,
+          "edited": false
+        }
+      ],
+      "chapters": [
+        {
+          "id": "ch_1",
+          "title": "Freelance Taxes",
+          "start_time": 0.4,
+          "end_time": 34.2,
+          "summary": "Welcome back! Today we are breaking down freelance taxes and creator grants in clear ASL. If you earn freelance income with 1099 forms, remember that federal taxes are due quarterly, not...",
+          "keywords": [
+            "taxes",
+            "freelance",
+            "tax",
+            "surprises",
+            "set"
+          ]
+        },
+        {
+          "id": "ch_2",
+          "title": "Studio Space & Used",
+          "start_time": 35.0,
+          "end_time": 58.9,
+          "summary": "Cameras, ring lights, backdrops, and editing software used for your ASL channel count as deductible business expenses. Keep digital receipts organized by month—especially for home studio...",
+          "keywords": [
+            "used",
+            "studio",
+            "speed",
+            "space",
+            "software"
+          ]
+        },
+        {
+          "id": "ch_3",
+          "title": "Micro Grants & Written",
+          "start_time": 60.0,
+          "end_time": 103.2,
+          "summary": "Next, let's cover community micro-grants supporting Deaf educators, filmmakers, and open-source builders. Most accessibility grants accept an ASL video pitch instead of a ten-page written...",
+          "keywords": [
+            "grants",
+            "written",
+            "week",
+            "video",
+            "timeline"
+          ]
+        }
+      ],
+      "tags": [
+        "taxes",
+        "finance",
+        "grants",
+        "freelance",
+        "creators"
+      ],
+      "created_at": "2026-12-23T14:36:34.461369+00:00",
+      "updated_at": "2026-12-23T14:36:34.461369+00:00"
+    },
+    {
+      "id": "demo_filming_asl_guide",
+      "title": "Filming Clear ASL Videos: Camera Framing, Lighting & Non-Manual Markers",
+      "description": "Practical studio guide for Deaf vloggers and ASL dataset contributors on framing the signing space, soft front lighting, and keeping facial grammar crisp for viewers and AI captioning.",
+      "signer": "Elena Park (Video Producer)",
+      "attribution": "Built-in demo placeholder fixture (ASL Search Studio)",
+      "license": "Demo Fixture",
+      "source_type": "demo",
+      "source_url": null,
+      "media_url": "/media/demo/demo_filming_asl_guide.mp4",
+      "thumbnail_url": "/thumbnails/demo_filming_asl_guide.jpg",
+      "duration_seconds": 96.0,
+      "model": "iris.5.view",
+      "status": "completed",
+      "sign_speak_job_id": null,
+      "error_message": null,
+      "overall_confidence": 0.9214,
+      "translation": "Hi everyone—here is a quick studio guide for filming crisp, easy-to-read ASL videos. Frame your camera from just above the head down to your waist so low signs and fingerspelling never clip out of frame. Wear a solid-colored shirt that contrasts with your skin tone and avoid busy striped patterns behind you. Place two soft lights in front of you at a 45-degree angle rather than sitting in front of a bright window. Clear eye-level lighting preserves eyebrows, mouth morphemes, and subtle head tilts that carry ASL grammar. Record at 30 or 60 frames per second to eliminate motion blur during rapid fingerspelling and classifiers. Once uploaded here, review any amber low-confidence lines and export clean SRT or VTT captions for YouTube.",
+      "segments": [
+        {
+          "id": "seg_1",
+          "start_time": 0.6,
+          "end_time": 10.2,
+          "text": "Hi everyone—here is a quick studio guide for filming crisp, easy-to-read ASL videos.",
+          "confidence": 0.97,
+          "edited": false
+        },
+        {
+          "id": "seg_2",
+          "start_time": 10.6,
+          "end_time": 22.8,
+          "text": "Frame your camera from just above the head down to your waist so low signs and fingerspelling never clip out of frame.",
+          "confidence": 0.95,
+          "edited": false
+        },
+        {
+          "id": "seg_3",
+          "start_time": 23.2,
+          "end_time": 35.4,
+          "text": "Wear a solid-colored shirt that contrasts with your skin tone and avoid busy striped patterns behind you.",
+          "confidence": 0.93,
+          "edited": false
+        },
+        {
+          "id": "seg_4",
+          "start_time": 36.2,
+          "end_time": 48.0,
+          "text": "Place two soft lights in front of you at a 45-degree angle rather than sitting in front of a bright window.",
+          "confidence": 0.92,
+          "edited": false
+        },
+        {
+          "id": "seg_5",
+          "start_time": 48.5,
+          "end_time": 60.8,
+          "text": "Clear eye-level lighting preserves eyebrows, mouth morphemes, and subtle head tilts that carry ASL grammar.",
+          "confidence": 0.79,
+          "edited": false
+        },
+        {
+          "id": "seg_6",
+          "start_time": 61.5,
+          "end_time": 74.2,
+          "text": "Record at 30 or 60 frames per second to eliminate motion blur during rapid fingerspelling and classifiers.",
+          "confidence": 0.94,
+          "edited": false
+        },
+        {
+          "id": "seg_7",
+          "start_time": 74.8,
+          "end_time": 94.0,
+          "text": "Once uploaded here, review any amber low-confidence lines and export clean SRT or VTT captions for YouTube.",
+          "confidence": 0.95,
+          "edited": false
+        }
+      ],
+      "chapters": [
+        {
+          "id": "ch_1",
+          "title": "Videos Frame & Wear",
+          "start_time": 0.6,
+          "end_time": 35.4,
+          "summary": "Hi everyone—here is a quick studio guide for filming crisp, easy-to-read ASL videos. Frame your camera from just above the head down to your waist so low signs and fingerspelling never cl...",
+          "keywords": [
+            "frame",
+            "wear",
+            "waist",
+            "videos",
+            "tone"
+          ]
+        },
+        {
+          "id": "ch_2",
+          "title": "Sitting Front & Window",
+          "start_time": 36.2,
+          "end_time": 60.8,
+          "summary": "Place two soft lights in front of you at a 45-degree angle rather than sitting in front of a bright window. Clear eye-level lighting preserves eyebrows, mouth morphemes, and subtle head t...",
+          "keywords": [
+            "front",
+            "window",
+            "tilts",
+            "subtle",
+            "soft"
+          ]
+        },
+        {
+          "id": "ch_3",
+          "title": "VTT Captions & Youtube",
+          "start_time": 61.5,
+          "end_time": 94.0,
+          "summary": "Record at 30 or 60 frames per second to eliminate motion blur during rapid fingerspelling and classifiers. Once uploaded here, review any amber low-confidence lines and export clean SRT o...",
+          "keywords": [
+            "youtube",
+            "vtt",
+            "uploaded",
+            "srt",
+            "second"
+          ]
+        }
+      ],
+      "tags": [
+        "video",
+        "filming",
+        "lighting",
+        "framing",
+        "asl grammar"
+      ],
+      "created_at": "2026-12-23T14:36:34.537885+00:00",
+      "updated_at": "2026-12-23T14:36:34.537885+00:00"
+    }
+  ]
+}

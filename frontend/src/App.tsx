@@ -1,0 +1,434 @@
+import React, { useEffect, useState } from "react";
+import {
+  AlertTriangle,
+  Camera,
+  Clock,
+  Film,
+  Play,
+  Plus,
+  Search,
+  Sparkles,
+  X,
+} from "lucide-react";
+import { getHealth, listVideos, searchLibrary } from "./api";
+import { SignToSearchModal } from "./components/SignToSearchModal";
+import { StudioView } from "./components/StudioView";
+import { UploadModal } from "./components/UploadModal";
+import type { HealthInfo, SearchHit, VideoRecord } from "./types";
+import { confidenceBadge, formatTime } from "./utils";
+
+const SAMPLE_QUERIES = [
+  "where to leave my car",
+  "tax deadline",
+  "camera lighting",
+  "interpreter request",
+  "creator grant",
+];
+
+export default function App() {
+  const [health, setHealth] = useState<HealthInfo | null>(null);
+  const [videos, setVideos] = useState<VideoRecord[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  const [selectedVideo, setSelectedVideo] = useState<VideoRecord | null>(null);
+  const [jumpTime, setJumpTime] = useState<number>(0);
+
+  const [query, setQuery] = useState("");
+  const [hits, setHits] = useState<SearchHit[] | null>(null);
+  const [searching, setSearching] = useState(false);
+
+  const [uploadOpen, setUploadOpen] = useState(false);
+  const [signSearchOpen, setSignSearchOpen] = useState(false);
+
+  async function loadAll() {
+    setLoading(true);
+    setError(null);
+    try {
+      const [h, vids] = await Promise.all([getHealth(), listVideos()]);
+      setHealth(h);
+      setVideos(vids);
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? `${err.message} — is FastAPI running on http://127.0.0.1:8000?`
+          : "Could not reach backend API"
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    loadAll();
+  }, []);
+
+  async function runSearch(text: string) {
+    setQuery(text);
+    const trimmed = text.trim();
+    if (!trimmed) {
+      setHits(null);
+      return;
+    }
+    setSearching(true);
+    try {
+      const res = await searchLibrary(trimmed);
+      setHits(res.hits);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Search failed");
+    } finally {
+      setSearching(false);
+    }
+  }
+
+  function openVideoAt(videoId: string, seconds = 0) {
+    const found = videos.find((v) => v.id === videoId);
+    if (!found) return;
+    setJumpTime(seconds);
+    setSelectedVideo(found);
+  }
+
+  function handleVideoUpdated(updated: VideoRecord) {
+    setVideos((prev) => {
+      const exists = prev.some((v) => v.id === updated.id);
+      return exists ? prev.map((v) => (v.id === updated.id ? updated : v)) : [updated, ...prev];
+    });
+    setSelectedVideo(updated);
+  }
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-slate-100">
+      {/* Top Navbar */}
+      <header className="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/85 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+          <button
+            onClick={() => setSelectedVideo(null)}
+            className="flex items-center gap-2.5 text-left"
+          >
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 to-indigo-500 text-slate-950 shadow-lg shadow-sky-500/20">
+              <Sparkles className="h-5 w-5" />
+            </div>
+            <div>
+              <div className="text-sm font-bold tracking-tight text-white">
+                ASL Search Studio
+              </div>
+              <div className="text-[11px] text-slate-400">
+                Ctrl+F &amp; Caption Studio · Powered by Sign-Speak IRIS 5
+              </div>
+            </div>
+          </button>
+
+          <div className="flex items-center gap-2.5">
+            {health && (
+              <span
+                className={`hidden items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold sm:inline-flex ${
+                  health.mock_mode
+                    ? "border-amber-500/40 bg-amber-500/10 text-amber-300"
+                    : "border-emerald-500/40 bg-emerald-500/10 text-emerald-300"
+                }`}
+              >
+                <span
+                  className={`h-1.5 w-1.5 rounded-full ${
+                    health.mock_mode ? "bg-amber-400" : "bg-emerald-400"
+                  }`}
+                />
+                {health.mock_mode ? "Mock Mode (0 min used)" : "Live IRIS 5"}
+              </span>
+            )}
+
+            <button
+              onClick={() => setSignSearchOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 py-2 text-xs font-semibold text-sky-300 transition hover:bg-sky-500/25"
+            >
+              <Camera className="h-4 w-4" />
+              Sign-to-Search
+            </button>
+
+            <button
+              onClick={() => setUploadOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-sky-500 px-3.5 py-2 text-xs font-semibold text-slate-950 transition hover:bg-sky-400"
+            >
+              <Plus className="h-4 w-4" />
+              Index Video
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
+        {error && (
+          <div className="mb-5 rounded-2xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">
+            {error}
+          </div>
+        )}
+
+        {selectedVideo ? (
+          <StudioView
+            video={selectedVideo}
+            initialTime={jumpTime}
+            onBack={() => setSelectedVideo(null)}
+            onVideoUpdated={handleVideoUpdated}
+            onOpenSignSearch={() => setSignSearchOpen(true)}
+          />
+        ) : (
+          <div className="space-y-8">
+            {/* Hero Search Section */}
+            <section className="rounded-3xl border border-slate-800 bg-gradient-to-b from-slate-900 to-slate-950 p-6 sm:p-8">
+              <div className="max-w-2xl">
+                <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+                  Search inside ASL videos by meaning — or by signing.
+                </h1>
+                <p className="mt-2 text-sm text-slate-400">
+                  Index long-form ASL vlogs, lectures, and town halls with{" "}
+                  <span className="font-mono text-sky-300">iris.5.gaze</span>. Jump directly to
+                  exact signing timestamps, review low-confidence lines, and export clean captions.
+                </p>
+              </div>
+
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  runSearch(query);
+                }}
+                className="mt-5 flex flex-col gap-2.5 sm:flex-row"
+              >
+                <div className="relative flex-1">
+                  <Search className="pointer-events-none absolute left-4 top-3.5 h-4 w-4 text-slate-400" />
+                  <input
+                    type="text"
+                    value={query}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setQuery(val);
+                      if (!val.trim()) setHits(null);
+                    }}
+                    placeholder="Search across all ASL videos (e.g. 'where to leave my car', 'tax deadline')..."
+                    className="w-full rounded-2xl border border-slate-700 bg-slate-950 py-3 pl-11 pr-10 text-sm text-white placeholder-slate-500 focus:border-sky-500 focus:outline-none"
+                  />
+                  {query && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setQuery("");
+                        setHits(null);
+                      }}
+                      className="absolute right-3 top-3 rounded p-0.5 text-slate-400 hover:text-white"
+                    >
+                      <X className="h-4 w-4" />
+                    </button>
+                  )}
+                </div>
+
+                <button
+                  type="submit"
+                  className="rounded-2xl bg-sky-500 px-5 py-3 text-sm font-semibold text-slate-950 transition hover:bg-sky-400"
+                >
+                  {searching ? "Searching..." : "Search"}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setSignSearchOpen(true)}
+                  className="inline-flex items-center justify-center gap-2 rounded-2xl border border-sky-500/40 bg-sky-500/15 px-5 py-3 text-sm font-semibold text-sky-300 transition hover:bg-sky-500/25"
+                >
+                  <Camera className="h-4 w-4" />
+                  Sign Query
+                </button>
+              </form>
+
+              <div className="mt-3.5 flex flex-wrap items-center gap-2 text-xs">
+                <span className="text-slate-500">Try semantic search:</span>
+                {SAMPLE_QUERIES.map((sq) => (
+                  <button
+                    key={sq}
+                    onClick={() => runSearch(sq)}
+                    className="rounded-full border border-slate-800 bg-slate-900 px-3 py-1 text-slate-300 transition hover:border-sky-500/50 hover:text-sky-300"
+                  >
+                    {sq}
+                  </button>
+                ))}
+              </div>
+            </section>
+
+            {/* Cross-Video Search Results */}
+            {hits !== null && (
+              <section className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-sm font-semibold text-slate-200">
+                    Found {hits.length} matching ASL moment{hits.length === 1 ? "" : "s"} for{" "}
+                    <span className="text-sky-300">&ldquo;{query}&rdquo;</span>
+                  </h2>
+                  <button
+                    onClick={() => {
+                      setQuery("");
+                      setHits(null);
+                    }}
+                    className="text-xs text-slate-400 hover:text-white"
+                  >
+                    Clear search
+                  </button>
+                </div>
+
+                {hits.length === 0 ? (
+                  <div className="rounded-2xl border border-slate-800 bg-slate-900/50 p-8 text-center text-sm text-slate-400">
+                    No matching ASL segments found. Try another phrase or sign a broader query.
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                    {hits.map((hit) => (
+                      <button
+                        key={`${hit.video_id}-${hit.segment_id}`}
+                        onClick={() => openVideoAt(hit.video_id, hit.start_time)}
+                        className="group flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/80 p-4 text-left transition hover:border-sky-500/60 hover:bg-slate-900"
+                      >
+                        <div>
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="truncate text-xs font-semibold text-sky-300">
+                              {hit.video_title}
+                            </span>
+                            <span className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-sky-500/15 px-2.5 py-0.5 font-mono text-xs font-semibold text-sky-300 group-hover:bg-sky-500 group-hover:text-slate-950">
+                              <Play className="h-3 w-3 fill-current" />
+                              {formatTime(hit.start_time)}
+                            </span>
+                          </div>
+                          <p className="mt-2 text-sm leading-relaxed text-slate-100">
+                            &ldquo;{hit.text}&rdquo;
+                          </p>
+                        </div>
+
+                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                          <span>{hit.chapter_title ? `Chapter: ${hit.chapter_title}` : hit.signer}</span>
+                          <span>Match {Math.round(hit.score * 100)}%</span>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </section>
+            )}
+
+            {/* Indexed ASL Video Library */}
+            <section className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h2 className="flex items-center gap-2 text-base font-semibold text-white">
+                  <Film className="h-4 w-4 text-sky-400" />
+                  Indexed ASL Library ({videos.length})
+                </h2>
+              </div>
+
+              {loading ? (
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                  {[1, 2, 3].map((n) => (
+                    <div
+                      key={n}
+                      className="h-64 animate-pulse rounded-2xl border border-slate-800 bg-slate-900/60"
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+                  {videos.map((vid) => {
+                    const reviewCount = vid.segments.filter(
+                      (s) => !s.edited && s.confidence < 0.85
+                    ).length;
+                    const badge = confidenceBadge(vid.overall_confidence ?? 0.9);
+                    return (
+                      <button
+                        key={vid.id}
+                        onClick={() => openVideoAt(vid.id, 0)}
+                        className="group flex flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/75 text-left transition hover:border-sky-500/60 hover:bg-slate-900"
+                      >
+                        <div className="relative aspect-video w-full overflow-hidden bg-slate-950">
+                          {vid.thumbnail_url ? (
+                            <img
+                              src={vid.thumbnail_url}
+                              alt={vid.title}
+                              className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+                            />
+                          ) : (
+                            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-slate-900 to-slate-950">
+                              <Film className="h-10 w-10 text-slate-700" />
+                            </div>
+                          )}
+                          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 rounded-md bg-black/75 px-2 py-0.5 font-mono text-[11px] text-white">
+                            <Clock className="h-3 w-3 text-sky-400" />
+                            {formatTime(vid.duration_seconds)}
+                          </span>
+                          <span className="absolute left-2 top-2 rounded-md bg-slate-950/80 px-2 py-0.5 font-mono text-[10px] font-semibold text-sky-300">
+                            {vid.model}
+                          </span>
+                        </div>
+
+                        <div className="flex flex-1 flex-col justify-between p-4">
+                          <div>
+                            <h3 className="line-clamp-2 text-sm font-semibold text-white group-hover:text-sky-300">
+                              {vid.title}
+                            </h3>
+                            <p className="mt-1 text-xs text-slate-400">{vid.signer}</p>
+                            {(vid.attribution || vid.license) && (
+                              <p className="mt-1 truncate text-[11px] text-slate-500">
+                                {vid.attribution}
+                                {vid.attribution && vid.license ? " · " : ""}
+                                {vid.license}
+                              </p>
+                            )}
+                            <p className="mt-2 line-clamp-2 text-xs text-slate-400">
+                              {vid.description || vid.translation}
+                            </p>
+                          </div>
+
+                          <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-3 text-[11px]">
+                            <span className="text-slate-400">
+                              {vid.chapters.length} chapters · {vid.segments.length} captions
+                            </span>
+                            <div className="flex items-center gap-1.5">
+                              {reviewCount > 0 && (
+                                <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-300">
+                                  <AlertTriangle className="h-2.5 w-2.5" />
+                                  {reviewCount} review
+                                </span>
+                              )}
+                              <span
+                                className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${badge.className}`}
+                              >
+                                {Math.round((vid.overall_confidence ?? 0.9) * 100)}%
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+          </div>
+        )}
+      </main>
+
+      <UploadModal
+        open={uploadOpen}
+        mockMode={health?.mock_mode ?? true}
+        onClose={() => setUploadOpen(false)}
+        onIndexed={(rec) => {
+          handleVideoUpdated(rec);
+          setJumpTime(0);
+        }}
+      />
+
+      <SignToSearchModal
+        open={signSearchOpen}
+        videoId={selectedVideo?.id}
+        maxSeconds={Math.min(6, health?.max_sign_query_duration_seconds ?? 6)}
+        onClose={() => setSignSearchOpen(false)}
+        onApplyQuery={(recognized, foundHits) => {
+          if (!selectedVideo) {
+            setQuery(recognized);
+            setHits(foundHits);
+          }
+        }}
+        onJumpToHit={(hit) => openVideoAt(hit.video_id, hit.start_time)}
+      />
+    </div>
+  );
+}
