@@ -45,7 +45,7 @@ class Settings:
             os.getenv("MAX_UPLOAD_DURATION_SECONDS", "600")
         )
         self.max_sign_query_duration_seconds: float = float(
-            os.getenv("MAX_SIGN_QUERY_DURATION_SECONDS", "8")
+            os.getenv("MAX_SIGN_QUERY_DURATION_SECONDS", "12")
         )
         raw_origins = os.getenv(
             "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173"

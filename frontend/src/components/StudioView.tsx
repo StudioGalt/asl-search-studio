@@ -35,6 +35,7 @@ export const StudioView: React.FC<StudioViewProps> = ({
   onOpenSignSearch,
 }) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const segRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const [currentTime, setCurrentTime] = useState(initialTime);
   const [duration, setDuration] = useState(video.duration_seconds || 1);
   const [playbackRate, setPlaybackRate] = useState(1);
@@ -89,6 +90,14 @@ export const StudioView: React.FC<StudioViewProps> = ({
       ) || null
     );
   }, [video.segments, currentTime]);
+
+  useEffect(() => {
+    if (!activeSegment || editingId || rightTab !== "transcript") return;
+    const node = segRefs.current[activeSegment.id];
+    if (node) {
+      node.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }, [activeSegment?.id, editingId, rightTab]);
 
   const needsReviewCount = useMemo(
     () => video.segments.filter((s) => !s.edited && s.confidence < 0.85).length,
@@ -530,6 +539,9 @@ export const StudioView: React.FC<StudioViewProps> = ({
                   return (
                     <div
                       key={seg.id}
+                      ref={(el) => {
+                        segRefs.current[seg.id] = el;
+                      }}
                       className={`rounded-xl border p-3 transition ${
                         isActive
                           ? "border-sky-500/70 bg-sky-500/10"

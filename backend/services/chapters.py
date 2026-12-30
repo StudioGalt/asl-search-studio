@@ -22,6 +22,10 @@ STOPWORDS = {
     "try", "two", "under", "up", "us", "use", "very", "want", "was", "way", "we",
     "welcome", "well", "were", "what", "when", "where", "which", "while", "who",
     "why", "will", "with", "would", "yeah", "yes", "you", "your", "yours",
+    "percent", "yourself", "myself", "himself", "herself", "ourselves", "unable",
+    "related", "possible", "quickly", "something", "anything", "someone", "anymore",
+    "around", "away", "back", "come", "comes", "coming", "look", "looks", "looking",
+    "start", "starts", "started", "first", "second", "third", "together",
 }
 
 _TOKEN_RE = re.compile(r"[a-zA-Z0-9']+")
@@ -35,7 +39,7 @@ def _get(item: Any, key: str, default: Any = None) -> Any:
 
 def _content_tokens(text: str) -> list[str]:
     tokens = [t.strip("'").lower() for t in _TOKEN_RE.findall(text)]
-    return [t for t in tokens if len(t) >= 3 and t not in STOPWORDS]
+    return [t for t in tokens if len(t) >= 3 and "'" not in t and t not in STOPWORDS]
 
 
 def _cosine(a: Counter[str], b: Counter[str]) -> float:

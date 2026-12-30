@@ -8,9 +8,10 @@ import {
   Plus,
   Search,
   Sparkles,
+  Trash2,
   X,
 } from "lucide-react";
-import { getHealth, listVideos, searchLibrary } from "./api";
+import { deleteVideo, getHealth, listVideos, searchLibrary } from "./api";
 import { SignToSearchModal } from "./components/SignToSearchModal";
 import { StudioView } from "./components/StudioView";
 import { UploadModal } from "./components/UploadModal";
@@ -18,11 +19,12 @@ import type { HealthInfo, SearchHit, VideoRecord } from "./types";
 import { confidenceBadge, formatTime } from "./utils";
 
 const SAMPLE_QUERIES = [
-  "where to leave my car",
-  "tax deadline",
-  "camera lighting",
-  "interpreter request",
-  "creator grant",
+  "vehicle",
+  "flood",
+  "family",
+  "alert app",
+  "9-1-1",
+  "see you again",
 ];
 
 export default function App() {
@@ -96,6 +98,18 @@ export default function App() {
     setSelectedVideo(updated);
   }
 
+  async function handleDeleteVideo(e: React.MouseEvent, vid: VideoRecord) {
+    e.stopPropagation();
+    if (!window.confirm(`Remove "${vid.title}" from your ASL library?`)) return;
+    try {
+      await deleteVideo(vid.id);
+      setVideos((prev) => prev.filter((v) => v.id !== vid.id));
+      getHealth().then(setHealth).catch(() => {});
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to delete video");
+    }
+  }
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
       {/* Top Navbar */}
@@ -132,7 +146,9 @@ export default function App() {
                     health.mock_mode ? "bg-amber-400" : "bg-emerald-400"
                   }`}
                 />
-                {health.mock_mode ? "Mock Mode (0 min used)" : "Live IRIS 5"}
+                {health.mock_mode
+                  ? "Mock Mode (0 min used)"
+                  : `Live IRIS 5 · ${health.indexed_non_demo_minutes.toFixed(1)} / 100 min`}
               </span>
             )}
 
@@ -202,7 +218,7 @@ export default function App() {
                       setQuery(val);
                       if (!val.trim()) setHits(null);
                     }}
-                    placeholder="Search across all ASL videos (e.g. 'where to leave my car', 'tax deadline')..."
+                    placeholder="Search across all ASL videos (e.g. 'vehicle', 'flood', 'family')..."
                     className="w-full rounded-2xl border border-slate-700 bg-slate-950 py-3 pl-11 pr-10 text-sm text-white placeholder-slate-500 focus:border-sky-500 focus:outline-none"
                   />
                   {query && (
@@ -357,6 +373,20 @@ export default function App() {
                           <span className="absolute left-2 top-2 rounded-md bg-slate-950/80 px-2 py-0.5 font-mono text-[10px] font-semibold text-sky-300">
                             {vid.model}
                           </span>
+                          <span
+                            role="button"
+                            tabIndex={0}
+                            title="Delete video from library"
+                            onClick={(e) => handleDeleteVideo(e, vid)}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter" || e.key === " ") {
+                                handleDeleteVideo(e as unknown as React.MouseEvent, vid);
+                              }
+                            }}
+                            className="absolute right-2 top-2 rounded-lg bg-slate-950/80 p-1.5 text-slate-400 opacity-0 transition hover:bg-rose-600 hover:text-white group-hover:opacity-100"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </span>
                         </div>
 
                         <div className="flex flex-1 flex-col justify-between p-4">
@@ -413,8 +443,14 @@ export default function App() {
         onIndexed={(rec) => {
           handleVideoUpdated(rec);
           setJumpTime(0);
+          getHealth().then(setHealth).catch(() => {});
         }}
       />
+
+      <footer className="mt-10 border-t border-slate-900 px-4 py-5 text-center text-[11px] text-slate-500">
+        ASL Search Studio · Built for The IRIS 5 Hackathon (Sign-Speak). The appearance of U.S.
+        government / FEMA visual information does not imply or constitute agency endorsement.
+      </footer>
 
       <SignToSearchModal
         open={signSearchOpen}

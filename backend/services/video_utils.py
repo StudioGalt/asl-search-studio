@@ -193,3 +193,58 @@ def generate_demo_placeholder_video(
         return proc.returncode == 0 and output_path.exists()
     except Exception:
         return False
+
+
+def compress_for_sign_speak(
+    input_path: Path,
+    output_path: Path,
+    max_mb: float = 12.0,
+) -> Path:
+    """
+    If a video exceeds max_mb, creates a lightweight 720p H.264 video-only copy
+    so base64 uploads to Sign-Speak stay fast and well below HTTP payload limits.
+    Returns output_path if compressed, otherwise returns input_path unchanged.
+    """
+    if not input_path.exists():
+        return input_path
+    size_mb = input_path.stat().st_size / (1024 * 1024)
+    if size_mb <= max_mb:
+        return input_path
+
+    ffmpeg = find_ffmpeg()
+    if not ffmpeg:
+        return input_path
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        proc = subprocess.run(
+            [
+                ffmpeg,
+                "-y",
+                "-i",
+                str(input_path),
+                "-vf",
+                "scale='min(1280,iw)':-2",
+                "-c:v",
+                "libx264",
+                "-crf",
+                "25",
+                "-preset",
+                "veryfast",
+                "-pix_fmt",
+                "yuv420p",
+                "-an",
+                "-movflags",
+                "+faststart",
+                str(output_path),
+            ],
+            capture_output=True,
+            text=True,
+            timeout=120,
+            check=False,
+        )
+        if proc.returncode == 0 and output_path.exists() and output_path.stat().st_size < input_path.stat().st_size:
+            return output_path
+    except Exception:
+        pass
+    return input_path

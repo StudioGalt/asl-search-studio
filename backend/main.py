@@ -63,6 +63,8 @@ def _apply_translation_result(record: VideoRecord, result: dict) -> VideoRecord:
         record.segments = segments
         record.translation = result.get("translation") or " ".join(s.text for s in segments)
         record.overall_confidence = result.get("confidence")
+        if result.get("input_seconds") is not None:
+            record.api_input_seconds = round(float(result["input_seconds"]), 2)
         if segments and record.duration_seconds <= 0:
             record.duration_seconds = max(s.end_time for s in segments)
         record.chapters = [Chapter(**ch) for ch in generate_chapters(segments)]
@@ -347,12 +349,13 @@ async def sign_to_search(
             clip_path = mp4_path
 
         duration = probe_duration(clip_path) or 3.5
-        if duration > settings.max_sign_query_duration_seconds + 1.0:
+        effective_max = max(12.0, settings.max_sign_query_duration_seconds)
+        if duration > effective_max + 1.0:
             raise HTTPException(
                 status_code=400,
                 detail=(
                     f"Sign-to-Search clip is {duration:.1f}s; maximum allowed is "
-                    f"{settings.max_sign_query_duration_seconds:.0f}s to protect API quota."
+                    f"{effective_max:.0f}s to protect API quota."
                 ),
             )
 

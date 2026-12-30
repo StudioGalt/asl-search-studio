@@ -1,426 +1,655 @@
 {
   "videos": [
     {
-      "id": "demo_townhall_2026",
-      "title": "Deaf Community Town Hall: Parking, Interpreters & Spring Registration",
-      "description": "Monthly community update covering downtown event parking validation, how to request ASL interpreters for city meetings, and spring workshop registration deadlines.",
-      "signer": "Maya Chen (Community Lead)",
-      "attribution": "Built-in demo placeholder fixture (ASL Search Studio)",
-      "license": "Demo Fixture",
-      "source_type": "demo",
-      "source_url": null,
-      "media_url": "/media/demo/demo_townhall_2026.mp4",
-      "thumbnail_url": "/thumbnails/demo_townhall_2026.jpg",
-      "duration_seconds": 120.0,
+      "id": "vid_ffef340ef0",
+      "title": "ASL: Don't Drive Through Flood Waters",
+      "description": "",
+      "signer": "FEMA ASL Interpreter",
+      "attribution": "Video by Christine Gonsalves, FEMA via DVIDS (#858787) — No endorsement implied",
+      "license": "Public Domain",
+      "source_type": "upload",
+      "source_url": "https://www.dvidshub.net/video/858787/asl-dont-drive-through-flood-waters",
+      "media_url": "/media/uploads/vid_ffef340ef0.mp4",
+      "thumbnail_url": "/thumbnails/vid_ffef340ef0.jpg",
+      "duration_seconds": 34.77,
+      "api_input_seconds": 34.77,
       "model": "iris.5.gaze",
       "status": "completed",
-      "sign_speak_job_id": null,
+      "sign_speak_job_id": "slrtx_36da62faa8824a30b8b0d64af734f322",
       "error_message": null,
-      "overall_confidence": 0.906,
-      "translation": "Hello everyone, welcome to our monthly Deaf community town hall update. First, let's talk about where to leave your car when visiting the downtown civic center. Free garage parking validation is available at the main lobby kiosk if you arrive before 6 PM. Overflow surface lots on Oak Street are also open all weekend with accessible shuttle vans. Next topic: requesting live ASL interpreters or VRI access for public city hearings. Please submit interpreter requests at least 48 hours ahead through the accessibility portal. For urgent clinic or emergency room visits, 24/7 on-demand interpreting tablets remain free of charge. Now for our spring ASL storytelling and tech workshops: online enrollment opens this Monday. The final registration cutoff is Friday, January 15th at midnight, and youth seats are completely free. If you have questions about scholarships or volunteering, send a video message or email our team anytime.",
+      "overall_confidence": 0.5891518595303836,
+      "translation": "Approximately 50 percent of flood-related deaths occur in vehicles. If you are in your car during a flood, get to higher ground as quickly as possible. If you are unable to do so, stay in your car and call 9-1-1 for help. Resources are available to help you protect yourself and your family.",
       "segments": [
         {
-          "id": "seg_1",
-          "start_time": 0.5,
-          "end_time": 9.2,
-          "text": "Hello everyone, welcome to our monthly Deaf community town hall update.",
-          "confidence": 0.96,
+          "id": "seg_05cf577ff9c04dc68e22ed851d741538",
+          "start_time": 1.37,
+          "end_time": 5.47,
+          "text": "Approximately 50 percent of flood-related deaths occur in vehicles.",
+          "confidence": 0.5892,
           "edited": false
         },
         {
-          "id": "seg_2",
-          "start_time": 9.6,
-          "end_time": 20.4,
-          "text": "First, let's talk about where to leave your car when visiting the downtown civic center.",
-          "confidence": 0.94,
+          "id": "seg_86df0f0771d843beaab6ecba59223c89",
+          "start_time": 5.91,
+          "end_time": 20.42,
+          "text": "If you are in your car during a flood, get to higher ground as quickly as possible.",
+          "confidence": 0.5892,
           "edited": false
         },
         {
-          "id": "seg_3",
-          "start_time": 20.8,
-          "end_time": 31.5,
-          "text": "Free garage parking validation is available at the main lobby kiosk if you arrive before 6 PM.",
-          "confidence": 0.91,
+          "id": "seg_a56a5abde2384c7c8c06bd68ed57b7a1",
+          "start_time": 20.59,
+          "end_time": 24.29,
+          "text": "If you are unable to do so, stay in your car and call 9-1-1 for help.",
+          "confidence": 0.5892,
           "edited": false
         },
         {
-          "id": "seg_4",
-          "start_time": 32.0,
-          "end_time": 42.1,
-          "text": "Overflow surface lots on Oak Street are also open all weekend with accessible shuttle vans.",
-          "confidence": 0.89,
-          "edited": false
-        },
-        {
-          "id": "seg_5",
-          "start_time": 43.2,
-          "end_time": 54.0,
-          "text": "Next topic: requesting live ASL interpreters or VRI access for public city hearings.",
-          "confidence": 0.95,
-          "edited": false
-        },
-        {
-          "id": "seg_6",
-          "start_time": 54.5,
-          "end_time": 65.8,
-          "text": "Please submit interpreter requests at least 48 hours ahead through the accessibility portal.",
-          "confidence": 0.82,
-          "edited": false
-        },
-        {
-          "id": "seg_7",
-          "start_time": 66.2,
-          "end_time": 77.4,
-          "text": "For urgent clinic or emergency room visits, 24/7 on-demand interpreting tablets remain free of charge.",
-          "confidence": 0.93,
-          "edited": false
-        },
-        {
-          "id": "seg_8",
-          "start_time": 78.8,
-          "end_time": 90.2,
-          "text": "Now for our spring ASL storytelling and tech workshops: online enrollment opens this Monday.",
-          "confidence": 0.95,
-          "edited": false
-        },
-        {
-          "id": "seg_9",
-          "start_time": 90.6,
-          "end_time": 102.5,
-          "text": "The final registration cutoff is Friday, January 15th at midnight, and youth seats are completely free.",
-          "confidence": 0.94,
-          "edited": false
-        },
-        {
-          "id": "seg_10",
-          "start_time": 103.0,
-          "end_time": 118.5,
-          "text": "If you have questions about scholarships or volunteering, send a video message or email our team anytime.",
-          "confidence": 0.77,
+          "id": "seg_f0ac0fd0b9dc4efa9fcf95257fc85788",
+          "start_time": 26.06,
+          "end_time": 30.3,
+          "text": "Resources are available to help you protect yourself and your family.",
+          "confidence": 0.5892,
           "edited": false
         }
       ],
       "chapters": [
         {
           "id": "ch_1",
-          "title": "Weekend Accessible & Visiting",
-          "start_time": 0.5,
-          "end_time": 42.1,
-          "summary": "Hello everyone, welcome to our monthly Deaf community town hall update. First, let's talk about where to leave your car when visiting the downtown civic center.",
+          "title": "Flood Higher & Vehicles",
+          "start_time": 1.37,
+          "end_time": 20.42,
+          "summary": "Approximately 50 percent of flood-related deaths occur in vehicles. If you are in your car during a flood, get to higher ground as quickly as possible.",
           "keywords": [
-            "weekend",
-            "visiting",
-            "vans",
-            "validation",
-            "update"
+            "flood",
+            "vehicles",
+            "occur",
+            "higher",
+            "ground"
           ]
         },
         {
           "id": "ch_2",
-          "title": "VRI Access & Visits",
-          "start_time": 43.2,
-          "end_time": 77.4,
-          "summary": "Next topic: requesting live ASL interpreters or VRI access for public city hearings. Please submit interpreter requests at least 48 hours ahead through the accessibility portal.",
+          "title": "Help Resources & Stay",
+          "start_time": 20.59,
+          "end_time": 30.3,
+          "summary": "If you are unable to do so, stay in your car and call 9-1-1 for help. Resources are available to help you protect yourself and your family.",
           "keywords": [
-            "vri",
-            "visits",
-            "urgent",
-            "topic",
-            "tablets"
-          ]
-        },
-        {
-          "id": "ch_3",
-          "title": "Youth Seats & Workshops",
-          "start_time": 78.8,
-          "end_time": 118.5,
-          "summary": "Now for our spring ASL storytelling and tech workshops: online enrollment opens this Monday. The final registration cutoff is Friday, January 15th at midnight, and youth seats are complet...",
-          "keywords": [
-            "youth",
-            "workshops",
-            "volunteering",
-            "video",
-            "tech"
+            "help",
+            "stay",
+            "resources",
+            "protect",
+            "family"
           ]
         }
       ],
       "tags": [
-        "community",
-        "town hall",
-        "parking",
-        "registration",
-        "interpreters"
+        "flood",
+        "driving",
+        "safety",
+        "fema",
+        "emergency"
       ],
-      "created_at": "2026-12-23T14:36:34.381689+00:00",
-      "updated_at": "2026-12-23T14:36:34.381689+00:00"
+      "created_at": "2026-12-29T22:37:58.157977+00:00",
+      "updated_at": "2026-12-30T00:49:52.868799+00:00"
     },
     {
-      "id": "demo_tax_grants_asl",
-      "title": "Freelance Taxes, 1099 Deductions & Deaf Creator Grants Explained in ASL",
-      "description": "Plain-language ASL walkthrough of quarterly tax deadlines, studio equipment deductions, and arts/accessibility micro-grants for independent Deaf creators.",
-      "signer": "Marcus Rivera (CPA & Creator)",
-      "attribution": "Built-in demo placeholder fixture (ASL Search Studio)",
-      "license": "Demo Fixture",
-      "source_type": "demo",
-      "source_url": null,
-      "media_url": "/media/demo/demo_tax_grants_asl.mp4",
-      "thumbnail_url": "/thumbnails/demo_tax_grants_asl.jpg",
-      "duration_seconds": 105.0,
+      "id": "vid_473788ec77",
+      "title": "Be Prepared — Emergency Preparedness in ASL",
+      "description": "",
+      "signer": "FEMA ASL Interpreter",
+      "attribution": "Video by Christine Gonsalves, FEMA via DVIDS (#858789) — No endorsement implied",
+      "license": "Public Domain",
+      "source_type": "upload",
+      "source_url": "https://www.dvidshub.net/video/858789/prepared-asl",
+      "media_url": "/media/uploads/vid_473788ec77.mp4",
+      "thumbnail_url": "/thumbnails/vid_473788ec77.jpg",
+      "duration_seconds": 33.33,
+      "api_input_seconds": 33.33,
       "model": "iris.5.gaze",
       "status": "completed",
-      "sign_speak_job_id": null,
+      "sign_speak_job_id": "slrtx_ae0096478d284c548121abfeea7e50d2",
       "error_message": null,
-      "overall_confidence": 0.92,
-      "translation": "Welcome back! Today we are breaking down freelance taxes and creator grants in clear ASL. If you earn freelance income with 1099 forms, remember that federal taxes are due quarterly, not only in April. Set aside roughly 25 percent of every client payment in a separate savings account so tax season never surprises you. Cameras, ring lights, backdrops, and editing software used for your ASL channel count as deductible business expenses. Keep digital receipts organized by month—especially for home studio space and high-speed internet bills. Next, let's cover community micro-grants supporting Deaf educators, filmmakers, and open-source builders. Most accessibility grants accept an ASL video pitch instead of a ten-page written essay—check the application checklist early. Spring grant applications close on February 1st, so draft your project budget and timeline this week.",
+      "overall_confidence": 0.8555043729568312,
+      "translation": "If you don't know the exact plan for the hurricane, you can still be prepared. First, make a list of contact information for your family and friends. Second, download an alert app on your phone and tell your family and friends where you are. Third, talk with your family and friends about what you can do together to protect yourself and your family.",
       "segments": [
         {
-          "id": "seg_1",
-          "start_time": 0.4,
-          "end_time": 10.0,
-          "text": "Welcome back! Today we are breaking down freelance taxes and creator grants in clear ASL.",
-          "confidence": 0.96,
+          "id": "seg_41d5d771fd2b4511a19053c7f16b8dfc",
+          "start_time": 1.4,
+          "end_time": 6.31,
+          "text": "If you don't know the exact plan for the hurricane, you can still be prepared.",
+          "confidence": 0.8555,
           "edited": false
         },
         {
-          "id": "seg_2",
-          "start_time": 10.5,
-          "end_time": 22.0,
-          "text": "If you earn freelance income with 1099 forms, remember that federal taxes are due quarterly, not only in April.",
-          "confidence": 0.93,
+          "id": "seg_d2460df392dd4a4d8e1cff2b1dbb7b10",
+          "start_time": 7.41,
+          "end_time": 11.64,
+          "text": "First, make a list of contact information for your family and friends.",
+          "confidence": 0.8555,
           "edited": false
         },
         {
-          "id": "seg_3",
-          "start_time": 22.4,
-          "end_time": 34.2,
-          "text": "Set aside roughly 25 percent of every client payment in a separate savings account so tax season never surprises you.",
-          "confidence": 0.91,
+          "id": "seg_18773756ad45490dada70462a58ec42b",
+          "start_time": 12.75,
+          "end_time": 18.32,
+          "text": "Second, download an alert app on your phone and tell your family and friends where you are.",
+          "confidence": 0.8555,
           "edited": false
         },
         {
-          "id": "seg_4",
-          "start_time": 35.0,
-          "end_time": 47.0,
-          "text": "Cameras, ring lights, backdrops, and editing software used for your ASL channel count as deductible business expenses.",
-          "confidence": 0.94,
-          "edited": false
-        },
-        {
-          "id": "seg_5",
-          "start_time": 47.6,
-          "end_time": 58.9,
-          "text": "Keep digital receipts organized by month—especially for home studio space and high-speed internet bills.",
-          "confidence": 0.81,
-          "edited": false
-        },
-        {
-          "id": "seg_6",
-          "start_time": 60.0,
-          "end_time": 72.5,
-          "text": "Next, let's cover community micro-grants supporting Deaf educators, filmmakers, and open-source builders.",
-          "confidence": 0.95,
-          "edited": false
-        },
-        {
-          "id": "seg_7",
-          "start_time": 73.0,
-          "end_time": 86.4,
-          "text": "Most accessibility grants accept an ASL video pitch instead of a ten-page written essay—check the application checklist early.",
-          "confidence": 0.92,
-          "edited": false
-        },
-        {
-          "id": "seg_8",
-          "start_time": 87.0,
-          "end_time": 103.2,
-          "text": "Spring grant applications close on February 1st, so draft your project budget and timeline this week.",
-          "confidence": 0.94,
+          "id": "seg_781d5d4e71dd4e97bbb8f4f321057d52",
+          "start_time": 18.72,
+          "end_time": 25.36,
+          "text": "Third, talk with your family and friends about what you can do together to protect yourself and your family.",
+          "confidence": 0.8555,
           "edited": false
         }
       ],
       "chapters": [
         {
           "id": "ch_1",
-          "title": "Freelance Taxes",
-          "start_time": 0.4,
-          "end_time": 34.2,
-          "summary": "Welcome back! Today we are breaking down freelance taxes and creator grants in clear ASL. If you earn freelance income with 1099 forms, remember that federal taxes are due quarterly, not...",
+          "title": "Prepared List & Plan",
+          "start_time": 1.4,
+          "end_time": 11.64,
+          "summary": "If you don't know the exact plan for the hurricane, you can still be prepared. First, make a list of contact information for your family and friends.",
           "keywords": [
-            "taxes",
-            "freelance",
-            "tax",
-            "surprises",
-            "set"
+            "prepared",
+            "plan",
+            "list",
+            "information",
+            "hurricane"
           ]
         },
         {
           "id": "ch_2",
-          "title": "Studio Space & Used",
-          "start_time": 35.0,
-          "end_time": 58.9,
-          "summary": "Cameras, ring lights, backdrops, and editing software used for your ASL channel count as deductible business expenses. Keep digital receipts organized by month—especially for home studio...",
+          "title": "Family Friends & Protect",
+          "start_time": 12.75,
+          "end_time": 25.36,
+          "summary": "Second, download an alert app on your phone and tell your family and friends where you are. Third, talk with your family and friends about what you can do together to protect yourself and...",
           "keywords": [
-            "used",
-            "studio",
-            "speed",
-            "space",
-            "software"
-          ]
-        },
-        {
-          "id": "ch_3",
-          "title": "Micro Grants & Written",
-          "start_time": 60.0,
-          "end_time": 103.2,
-          "summary": "Next, let's cover community micro-grants supporting Deaf educators, filmmakers, and open-source builders. Most accessibility grants accept an ASL video pitch instead of a ten-page written...",
-          "keywords": [
-            "grants",
-            "written",
-            "week",
-            "video",
-            "timeline"
+            "family",
+            "protect",
+            "phone",
+            "download",
+            "app"
           ]
         }
       ],
       "tags": [
-        "taxes",
-        "finance",
-        "grants",
-        "freelance",
-        "creators"
+        "preparedness",
+        "storm",
+        "evacuation",
+        "fema",
+        "emergency"
       ],
-      "created_at": "2026-12-23T14:36:34.461369+00:00",
-      "updated_at": "2026-12-23T14:36:34.461369+00:00"
+      "created_at": "2026-12-29T23:14:06.663000+00:00",
+      "updated_at": "2026-12-30T00:49:52.867802+00:00"
     },
     {
-      "id": "demo_filming_asl_guide",
-      "title": "Filming Clear ASL Videos: Camera Framing, Lighting & Non-Manual Markers",
-      "description": "Practical studio guide for Deaf vloggers and ASL dataset contributors on framing the signing space, soft front lighting, and keeping facial grammar crisp for viewers and AI captioning.",
-      "signer": "Elena Park (Video Producer)",
-      "attribution": "Built-in demo placeholder fixture (ASL Search Studio)",
-      "license": "Demo Fixture",
-      "source_type": "demo",
-      "source_url": null,
-      "media_url": "/media/demo/demo_filming_asl_guide.mp4",
-      "thumbnail_url": "/thumbnails/demo_filming_asl_guide.jpg",
-      "duration_seconds": 96.0,
-      "model": "iris.5.view",
+      "id": "vid_6e666f2292",
+      "title": "THE FOX AND THE HOUND - ASL Storytelling by Dack Virnig",
+      "description": "",
+      "signer": "Dack Virnig",
+      "attribution": "Dack Virnig (dackvirnig.com) via YouTube",
+      "license": "CC BY 3.0 (YouTube)",
+      "source_type": "upload",
+      "source_url": "https://www.youtube.com/watch?v=KXLHWhcP1FY",
+      "media_url": "/media/uploads/vid_6e666f2292.mp4",
+      "thumbnail_url": "/thumbnails/vid_6e666f2292.jpg",
+      "duration_seconds": 342.41,
+      "api_input_seconds": 342.38,
+      "model": "iris.5.gaze",
       "status": "completed",
-      "sign_speak_job_id": null,
+      "sign_speak_job_id": "slrtx_370a6812d4ed4c5b909675d6964308df",
       "error_message": null,
-      "overall_confidence": 0.9214,
-      "translation": "Hi everyone—here is a quick studio guide for filming crisp, easy-to-read ASL videos. Frame your camera from just above the head down to your waist so low signs and fingerspelling never clip out of frame. Wear a solid-colored shirt that contrasts with your skin tone and avoid busy striped patterns behind you. Place two soft lights in front of you at a 45-degree angle rather than sitting in front of a bright window. Clear eye-level lighting preserves eyebrows, mouth morphemes, and subtle head tilts that carry ASL grammar. Record at 30 or 60 frames per second to eliminate motion blur during rapid fingerspelling and classifiers. Once uploaded here, review any amber low-confidence lines and export clean SRT or VTT captions for YouTube.",
+      "overall_confidence": 0.48810225185888273,
+      "translation": "As the sun rises, the wind picks up, and the man stands at the edge of a high place. The dog's house was slammed and swerved. I'm hunting for a smartphone that has all the features I want, but my budget is only $100. Any suggestions? I don't want to see you again! I can't take it anymore. \"Really?\" said Mr. Wonka. \"Hey, there's a hole in the bottom of the cup!\" You know what? I want to go to the beach! Hey! Let's go, Dad, come on, let's go! \"Okay,\" Charlie said. \"What are you doing?\" When you're done, you're done. You're gone. It's raining, it's pouring, You're fooling me! You're fooling me! You're looking at me. It's raining. I'm hungry! I'm going to do it. Do you know what that means? \"You're so happy,\" she said. \"You're so happy!\" He pulled out his gun and pointed it at the dog. The dog barked and ran away. Oh no! I see you there. Do you know where you are? He said, \"What are you doing? What are you doing?\" Don't drink in the dark. I don't know. I don't know. \"Don't you see me?\" said Mr. Wonka. \"Do you see me? Look at me! Don't look away.\" Oh, The house was on fire, and the people were running for their lives. \"Smoking!\" said Mr. Wonka. The letter was addressed to me, but I didn't know who it was from. There is a fence in front of the building. You can see it. Smell it! He grabbed the dog by the collar and threw it across the room. There's a little bit of dirt on the floor. He lay down on the mattress and said, \"I'm going to tell you something.\"",
       "segments": [
         {
-          "id": "seg_1",
-          "start_time": 0.6,
-          "end_time": 10.2,
-          "text": "Hi everyone—here is a quick studio guide for filming crisp, easy-to-read ASL videos.",
-          "confidence": 0.97,
+          "id": "seg_1c9ed357511c4bc4b8671a678aa313a1",
+          "start_time": 6.31,
+          "end_time": 12.76,
+          "text": "As the sun rises, the wind picks up, and the man stands at the edge of a high place.",
+          "confidence": 0.4881,
           "edited": false
         },
         {
-          "id": "seg_2",
-          "start_time": 10.6,
-          "end_time": 22.8,
-          "text": "Frame your camera from just above the head down to your waist so low signs and fingerspelling never clip out of frame.",
-          "confidence": 0.95,
+          "id": "seg_0aab294a62694b129fc5bf60b1655a8a",
+          "start_time": 14.9,
+          "end_time": 23.14,
+          "text": "The dog's house was slammed and swerved.",
+          "confidence": 0.4881,
           "edited": false
         },
         {
-          "id": "seg_3",
-          "start_time": 23.2,
-          "end_time": 35.4,
-          "text": "Wear a solid-colored shirt that contrasts with your skin tone and avoid busy striped patterns behind you.",
-          "confidence": 0.93,
+          "id": "seg_5d00999d794e44b0b268abda3ac2bfca",
+          "start_time": 30.21,
+          "end_time": 48.79,
+          "text": "I'm hunting for a smartphone that has all the features I want, but my budget is only $100.",
+          "confidence": 0.4881,
           "edited": false
         },
         {
-          "id": "seg_4",
-          "start_time": 36.2,
-          "end_time": 48.0,
-          "text": "Place two soft lights in front of you at a 45-degree angle rather than sitting in front of a bright window.",
-          "confidence": 0.92,
+          "id": "seg_6c5178c2c1a9465497564daa9621b812",
+          "start_time": 49.24,
+          "end_time": 49.48,
+          "text": "Any suggestions?",
+          "confidence": 0.4881,
           "edited": false
         },
         {
-          "id": "seg_5",
-          "start_time": 48.5,
-          "end_time": 60.8,
-          "text": "Clear eye-level lighting preserves eyebrows, mouth morphemes, and subtle head tilts that carry ASL grammar.",
-          "confidence": 0.79,
+          "id": "seg_bd1921ed032a49e8880107ab88feedc1",
+          "start_time": 50.93,
+          "end_time": 53.1,
+          "text": "I don't want to see you again!",
+          "confidence": 0.4881,
           "edited": false
         },
         {
-          "id": "seg_6",
-          "start_time": 61.5,
-          "end_time": 74.2,
-          "text": "Record at 30 or 60 frames per second to eliminate motion blur during rapid fingerspelling and classifiers.",
-          "confidence": 0.94,
+          "id": "seg_5a7d069cdfb84747b43fd29eb4bdbb83",
+          "start_time": 54.9,
+          "end_time": 57.21,
+          "text": "I can't take it anymore.",
+          "confidence": 0.4881,
           "edited": false
         },
         {
-          "id": "seg_7",
-          "start_time": 74.8,
-          "end_time": 94.0,
-          "text": "Once uploaded here, review any amber low-confidence lines and export clean SRT or VTT captions for YouTube.",
-          "confidence": 0.95,
+          "id": "seg_9de3286fc8e542f49e6a9c215ed2069f",
+          "start_time": 60.28,
+          "end_time": 65.03,
+          "text": "\"Really?\" said Mr. Wonka.",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_2e36b1c56874408c8999a59e2b7f1fe4",
+          "start_time": 65.69,
+          "end_time": 70.14,
+          "text": "\"Hey, there's a hole in the bottom of the cup!\"",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_8628683718844a87b39a9661da1acd31",
+          "start_time": 71.59,
+          "end_time": 72.66,
+          "text": "You know what?",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_71c898ebfc934785bb3d3bb542d57400",
+          "start_time": 72.83,
+          "end_time": 75.83,
+          "text": "I want to go to the beach!",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_f30ea7aedb9f41c694fd63fbbd135cb7",
+          "start_time": 77.72,
+          "end_time": 77.97,
+          "text": "Hey!",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_948981a6f5fd4b5297ea64717e6e9dac",
+          "start_time": 85.1,
+          "end_time": 88.38,
+          "text": "Let's go, Dad, come on, let's go!",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_6040d4223cce4533b6320b2503b1ccba",
+          "start_time": 92.52,
+          "end_time": 103.79,
+          "text": "\"Okay,\" Charlie said. \"What are you doing?\"",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_d69e937b9441458b81f360626f4daafe",
+          "start_time": 105.48,
+          "end_time": 107.93,
+          "text": "When you're done, you're done.",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_7dc14f89fdfa4c2881c1080a38e197c8",
+          "start_time": 110.45,
+          "end_time": 110.97,
+          "text": "You're gone.",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_0b777e94ad674c1cac1faa6226e5c42c",
+          "start_time": 132.97,
+          "end_time": 135.28,
+          "text": "It's raining, it's pouring,",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_e6004241094e413f832d6f43403fe22d",
+          "start_time": 142.66,
+          "end_time": 144.41,
+          "text": "You're fooling me!",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_b683ed52cc1f4a7889a607e8e33359a6",
+          "start_time": 144.59,
+          "end_time": 145.79,
+          "text": "You're fooling me!",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_16a75d36df4e420795193994eab07b29",
+          "start_time": 146.83,
+          "end_time": 148.03,
+          "text": "You're looking at me.",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_108de5ed7b514d2f9ffe98a35fa023f1",
+          "start_time": 150.14,
+          "end_time": 150.66,
+          "text": "It's raining.",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_b992be1bbb434dcba2bdfeab6cc7eda3",
+          "start_time": 152.79,
+          "end_time": 154.97,
+          "text": "I'm hungry!",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_513f2109568549339b9e2040d7700454",
+          "start_time": 156.83,
+          "end_time": 157.9,
+          "text": "I'm going to do it.",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_5f27904190e24870a05ede8202889f9c",
+          "start_time": 160.45,
+          "end_time": 162.07,
+          "text": "Do you know what that means?",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_99dbb55fe79c43ca87b6582cc512ee18",
+          "start_time": 162.93,
+          "end_time": 168.69,
+          "text": "\"You're so happy,\" she said. \"You're so happy!\"",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_b559f91e31714cce851ce1f16a0aa789",
+          "start_time": 170.79,
+          "end_time": 175.59,
+          "text": "He pulled out his gun and pointed it at the dog.",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_333c3780b1714ff1a605cc7fe2456931",
+          "start_time": 175.76,
+          "end_time": 178.21,
+          "text": "The dog barked and ran away.",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_3735b54abf58419685fb897b05559678",
+          "start_time": 185.48,
+          "end_time": 186.14,
+          "text": "Oh no!",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_46b356cb1d3648eb8ba9f0d76a59cb43",
+          "start_time": 192.83,
+          "end_time": 194.45,
+          "text": "I see you there.",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_f2fe8304c3744585818dbe2afa62fe40",
+          "start_time": 194.76,
+          "end_time": 199.41,
+          "text": "Do you know where you are?",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_7086a7d91e8d4326be29c410f4872731",
+          "start_time": 201.76,
+          "end_time": 215.14,
+          "text": "He said, \"What are you doing? What are you doing?\"",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_92e059df70844cb7bd9f1082a55557cf",
+          "start_time": 218.07,
+          "end_time": 219.0,
+          "text": "Don't drink in the dark.",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_0b8319ac9fc94253a4ed91c02cdb9399",
+          "start_time": 239.34,
+          "end_time": 240.0,
+          "text": "I don't know.",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_b7abb42a592d4627b548c56971d6b7ef",
+          "start_time": 240.17,
+          "end_time": 240.97,
+          "text": "I don't know.",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_16a06fe69bf64ee78fc6ddd150bbcd56",
+          "start_time": 246.24,
+          "end_time": 258.83,
+          "text": "\"Don't you see me?\" said Mr. Wonka. \"Do you see me? Look at me! Don't look away.\"",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_04f938b737484c29a070f225cdbf3cba",
+          "start_time": 259.69,
+          "end_time": 260.07,
+          "text": "Oh,",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_22e6c939019c44379973a194e9318c81",
+          "start_time": 262.83,
+          "end_time": 268.31,
+          "text": "The house was on fire, and the people were running for their lives.",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_d8d136e91cd442f69adc8b408d6f13e8",
+          "start_time": 271.41,
+          "end_time": 275.0,
+          "text": "\"Smoking!\" said Mr. Wonka.",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_00baeb2367124334a788b73842a7d38d",
+          "start_time": 276.55,
+          "end_time": 280.65,
+          "text": "The letter was addressed to me, but I didn't know who it was from.",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_3738326916e141c28ca62dfb3041ee66",
+          "start_time": 292.55,
+          "end_time": 294.86,
+          "text": "There is a fence in front of the building.",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_481a99d780c042188c923239435f4b9b",
+          "start_time": 295.03,
+          "end_time": 297.21,
+          "text": "You can see it.",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_e385aa969d8a4d0a8658165efff8ae14",
+          "start_time": 302.24,
+          "end_time": 302.76,
+          "text": "Smell it!",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_a25c4c77a5d041418acd955f2db8ffde",
+          "start_time": 305.69,
+          "end_time": 311.03,
+          "text": "He grabbed the dog by the collar and threw it across the room.",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_b5fa0c85ed5149978a775f3c77f0d2dc",
+          "start_time": 323.14,
+          "end_time": 326.83,
+          "text": "There's a little bit of dirt on the floor.",
+          "confidence": 0.4881,
+          "edited": false
+        },
+        {
+          "id": "seg_18a2f053ec994c20a4ef9007ea395d4b",
+          "start_time": 328.03,
+          "end_time": 338.38,
+          "text": "He lay down on the mattress and said, \"I'm going to tell you something.\"",
+          "confidence": 0.4881,
           "edited": false
         }
       ],
       "chapters": [
         {
           "id": "ch_1",
-          "title": "Videos Frame & Wear",
-          "start_time": 0.6,
-          "end_time": 35.4,
-          "summary": "Hi everyone—here is a quick studio guide for filming crisp, easy-to-read ASL videos. Frame your camera from just above the head down to your waist so low signs and fingerspelling never cl...",
+          "title": "Wind Picks & Swerved",
+          "start_time": 6.31,
+          "end_time": 57.21,
+          "summary": "As the sun rises, the wind picks up, and the man stands at the edge of a high place. The dog's house was slammed and swerved.",
           "keywords": [
-            "frame",
-            "wear",
-            "waist",
-            "videos",
-            "tone"
+            "wind",
+            "swerved",
+            "sun",
+            "suggestions",
+            "stands"
           ]
         },
         {
           "id": "ch_2",
-          "title": "Sitting Front & Window",
-          "start_time": 36.2,
-          "end_time": 60.8,
-          "summary": "Place two soft lights in front of you at a 45-degree angle rather than sitting in front of a bright window. Clear eye-level lighting preserves eyebrows, mouth morphemes, and subtle head t...",
+          "title": "Hole Bottom & Cup",
+          "start_time": 60.28,
+          "end_time": 77.97,
+          "summary": "\"Really?\" said Mr. Wonka. \"Hey, there's a hole in the bottom of the cup!\"",
           "keywords": [
-            "front",
-            "window",
-            "tilts",
-            "subtle",
-            "soft"
+            "hole",
+            "cup",
+            "bottom",
+            "beach",
+            "wonka"
           ]
         },
         {
           "id": "ch_3",
-          "title": "VTT Captions & Youtube",
-          "start_time": 61.5,
-          "end_time": 94.0,
-          "summary": "Record at 30 or 60 frames per second to eliminate motion blur during rapid fingerspelling and classifiers. Once uploaded here, review any amber low-confidence lines and export clean SRT o...",
+          "title": "Done Gone & Pouring",
+          "start_time": 85.1,
+          "end_time": 135.28,
+          "summary": "Let's go, Dad, come on, let's go! \"Okay,\" Charlie said. \"What are you doing?\"",
           "keywords": [
-            "youtube",
-            "vtt",
-            "uploaded",
-            "srt",
-            "second"
+            "done",
+            "pouring",
+            "gone",
+            "dad",
+            "charlie"
+          ]
+        },
+        {
+          "id": "ch_4",
+          "title": "Means Happy & Fooling",
+          "start_time": 142.66,
+          "end_time": 178.21,
+          "summary": "You're fooling me! You're fooling me!",
+          "keywords": [
+            "happy",
+            "fooling",
+            "dog",
+            "ran",
+            "pulled"
+          ]
+        },
+        {
+          "id": "ch_5",
+          "title": "Drink Dark",
+          "start_time": 185.48,
+          "end_time": 219.0,
+          "summary": "Oh no! I see you there.",
+          "keywords": [
+            "drink",
+            "dark"
+          ]
+        },
+        {
+          "id": "ch_6",
+          "title": "Wonka Letter & Threw",
+          "start_time": 239.34,
+          "end_time": 338.38,
+          "summary": "I don't know. I don't know.",
+          "keywords": [
+            "wonka",
+            "threw",
+            "smoking",
+            "smell",
+            "running"
           ]
         }
       ],
       "tags": [
-        "video",
-        "filming",
-        "lighting",
-        "framing",
-        "asl grammar"
+        "storytelling",
+        "asl",
+        "deaf artist",
+        "creative commons"
       ],
-      "created_at": "2026-12-23T14:36:34.537885+00:00",
-      "updated_at": "2026-12-23T14:36:34.537885+00:00"
+      "created_at": "2026-12-30T00:24:08.191691+00:00",
+      "updated_at": "2026-12-30T00:49:52.865799+00:00"
     }
   ]
 }

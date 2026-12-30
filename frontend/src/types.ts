@@ -36,6 +36,7 @@ export interface VideoRecord {
   media_url: string;
   thumbnail_url?: string | null;
   duration_seconds: number;
+  api_input_seconds?: number;
   model: string;
   status: JobStatus;
   sign_speak_job_id?: string | null;

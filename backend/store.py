@@ -225,7 +225,7 @@ class LibraryStore:
         with self._lock:
             return round(
                 sum(
-                    r.duration_seconds
+                    (r.api_input_seconds if r.api_input_seconds > 0 else r.duration_seconds)
                     for r in self._records.values()
                     if r.source_type != "demo" and r.status == "completed"
                 ),

@@ -10,10 +10,16 @@ __pycache__/
 venv/
 .pytest_cache/
 
-# Node / Vite
+# Node / Vite / TypeScript
 node_modules/
 frontend/dist/
 frontend/.vite/
+*.tsbuildinfo
+
+# OS clutter
+*.lnk
+Thumbs.db
+.DS_Store
 
 # Runtime generated media/cache (demo_media & thumbnails auto-regenerate on boot)
 backend/data/uploads/

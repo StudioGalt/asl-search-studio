@@ -12,7 +12,8 @@ try:
 except ImportError:  # Allows pure-Python unit tests without httpx installed
     httpx = None
 
-from config import settings
+from config import TEMP_DIR, settings
+from services.video_utils import compress_for_sign_speak
 
 
 class SignSpeakError(RuntimeError):
@@ -184,10 +185,17 @@ class SignSpeakClient:
         if httpx is None:
             raise SignSpeakError("httpx is not installed. Run `pip install -r backend/requirements.txt`.")
 
-        # Attempt inline base64/data URI submission for short clips if no PUBLIC_BASE_URL is configured
-        mime, _ = mimetypes.guess_type(str(file_path))
-        mime = mime or "video/mp4"
-        encoded = base64.b64encode(file_path.read_bytes()).decode("ascii")
+        # Auto-compress large local uploads (>12 MB) to crisp 720p H.264 before base64 encoding
+        compressed_tmp = TEMP_DIR / f"upload_{uuid.uuid4().hex[:8]}.mp4"
+        upload_path = compress_for_sign_speak(file_path, compressed_tmp, max_mb=12.0)
+        try:
+            mime, _ = mimetypes.guess_type(str(upload_path))
+            mime = mime or "video/mp4"
+            encoded = base64.b64encode(upload_path.read_bytes()).decode("ascii")
+        finally:
+            if compressed_tmp.exists():
+                compressed_tmp.unlink(missing_ok=True)
+
         endpoint = f"{settings.sign_speak_base_url}/v1/sign/translations"
         body = {
             "model": model,
@@ -195,7 +203,7 @@ class SignSpeakClient:
             "sign_language": "ase",
             "language": "en",
         }
-        async with httpx.AsyncClient(timeout=90.0) as client:
+        async with httpx.AsyncClient(timeout=180.0) as client:
             resp = await client.post(endpoint, headers=self._headers(), json=body)
             if resp.status_code >= 400:
                 raise SignSpeakError(
@@ -257,7 +265,7 @@ class SignSpeakClient:
         file_path: Path,
         model: str = "iris.5.glimpse",
         public_media_path: str | None = None,
-        max_wait_seconds: float = 25.0,
+        max_wait_seconds: float = 60.0,
     ) -> dict[str, Any]:
         """Submits a short 2–8s ASL Sign-to-Search clip and polls until complete."""
         if settings.mock_mode:

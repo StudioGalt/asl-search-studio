@@ -50,6 +50,7 @@ class VideoRecord(BaseModel):
     media_url: str = ""
     thumbnail_url: str | None = None
     duration_seconds: float = 0.0
+    api_input_seconds: float = 0.0
     model: str = "iris.5.gaze"
     status: JobStatus = "queued"
     sign_speak_job_id: str | None = None

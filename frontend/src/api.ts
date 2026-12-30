@@ -106,6 +106,12 @@ export async function rechapterVideo(videoId: string): Promise<VideoRecord> {
   );
 }
 
+export async function deleteVideo(videoId: string): Promise<void> {
+  await parseJson<{ deleted: boolean }>(
+    await fetch(`/api/videos/${videoId}`, { method: "DELETE" })
+  );
+}
+
 export async function fetchExportText(
   videoId: string,
   format: "srt" | "vtt" | "youtube" | "json"
