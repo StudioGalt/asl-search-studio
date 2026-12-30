@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import {
   AlertTriangle,
+  BookOpen,
   Camera,
   Clock,
   Film,
@@ -15,7 +16,7 @@ import { deleteVideo, getHealth, listVideos, searchLibrary } from "./api";
 import { SignToSearchModal } from "./components/SignToSearchModal";
 import { StudioView } from "./components/StudioView";
 import { UploadModal } from "./components/UploadModal";
-import type { HealthInfo, SearchHit, VideoRecord } from "./types";
+import type { ClosestSignMatch, HealthInfo, SearchHit, VideoRecord } from "./types";
 import { confidenceBadge, formatTime } from "./utils";
 
 const SAMPLE_QUERIES = [
@@ -38,6 +39,7 @@ export default function App() {
 
   const [query, setQuery] = useState("");
   const [hits, setHits] = useState<SearchHit[] | null>(null);
+  const [closestSigns, setClosestSigns] = useState<ClosestSignMatch[]>([]);
   const [searching, setSearching] = useState(false);
 
   const [uploadOpen, setUploadOpen] = useState(false);
@@ -70,12 +72,14 @@ export default function App() {
     const trimmed = text.trim();
     if (!trimmed) {
       setHits(null);
+      setClosestSigns([]);
       return;
     }
     setSearching(true);
     try {
       const res = await searchLibrary(trimmed);
       setHits(res.hits);
+      setClosestSigns(res.closest_signs ?? []);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Search failed");
     } finally {
@@ -227,6 +231,7 @@ export default function App() {
                       onClick={() => {
                         setQuery("");
                         setHits(null);
+                        setClosestSigns([]);
                       }}
                       className="absolute right-3 top-3 rounded p-0.5 text-slate-400 hover:text-white"
                     >
@@ -268,7 +273,69 @@ export default function App() {
 
             {/* Cross-Video Search Results */}
             {hits !== null && (
-              <section className="space-y-3">
+              <section className="space-y-4">
+                {/* Closest ASL-LEX Dictionary Words */}
+                {closestSigns.length > 0 && (
+                  <div className="rounded-2xl border border-indigo-500/30 bg-indigo-500/[0.06] p-4">
+                    <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex items-center gap-2 text-xs font-semibold text-indigo-200">
+                        <BookOpen className="h-4 w-4 text-indigo-400" />
+                        <span>Closest ASL-LEX Dictionary Signs</span>
+                        <span className="rounded-full bg-indigo-500/20 px-2 py-0.5 text-[10px] font-medium text-indigo-300">
+                          2,722 signs · CC BY 4.0
+                        </span>
+                      </div>
+                      <span className="text-[11px] text-slate-400">
+                        Click any sign to search your video library
+                      </span>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                      {closestSigns.map((sign) => (
+                        <button
+                          key={`${sign.entry_id}-${sign.word}`}
+                          onClick={() => runSearch(sign.word)}
+                          className="flex flex-col justify-between rounded-xl border border-slate-800 bg-slate-950/80 p-3 text-left transition hover:border-indigo-400/60 hover:bg-slate-900"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-sm font-bold uppercase tracking-wide text-white">
+                              {sign.word}
+                            </span>
+                            <div className="flex items-center gap-1.5">
+                              {sign.library_hits > 0 && (
+                                <span className="rounded-md bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300">
+                                  {sign.library_hits} hit{sign.library_hits === 1 ? "" : "s"}
+                                </span>
+                              )}
+                              <span className="rounded-md bg-indigo-500/15 px-1.5 py-0.5 font-mono text-[10px] text-indigo-300">
+                                {Math.round(sign.similarity * 100)}%
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="mt-2 flex flex-wrap gap-1 text-[10px] text-slate-300">
+                            {sign.handshape && (
+                              <span className="rounded bg-slate-800 px-1.5 py-0.5">
+                                Hand: {sign.handshape}
+                              </span>
+                            )}
+                            {sign.location && (
+                              <span className="rounded bg-slate-800 px-1.5 py-0.5">
+                                Loc: {sign.location}
+                              </span>
+                            )}
+                            {sign.sign_type && (
+                              <span className="rounded bg-slate-800 px-1.5 py-0.5">
+                                {sign.sign_type}
+                              </span>
+                            )}
+                          </div>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 <div className="flex items-center justify-between">
                   <h2 className="text-sm font-semibold text-slate-200">
                     Found {hits.length} matching ASL moment{hits.length === 1 ? "" : "s"} for{" "}
@@ -278,6 +345,7 @@ export default function App() {
                     onClick={() => {
                       setQuery("");
                       setHits(null);
+                      setClosestSigns([]);
                     }}
                     className="text-xs text-slate-400 hover:text-white"
                   >
@@ -448,8 +516,9 @@ export default function App() {
       />
 
       <footer className="mt-10 border-t border-slate-900 px-4 py-5 text-center text-[11px] text-slate-500">
-        ASL Search Studio · Built for The IRIS 5 Hackathon (Sign-Speak). The appearance of U.S.
-        government / FEMA visual information does not imply or constitute agency endorsement.
+        ASL Search Studio · Built for The IRIS 5 Hackathon (Sign-Speak) · Lexical metadata via
+        ASL-LEX 2.0 (Caselli et al., CC BY 4.0). The appearance of U.S. government / FEMA visual
+        information does not imply or constitute agency endorsement.
       </footer>
 
       <SignToSearchModal
@@ -457,10 +526,11 @@ export default function App() {
         videoId={selectedVideo?.id}
         maxSeconds={Math.min(6, health?.max_sign_query_duration_seconds ?? 6)}
         onClose={() => setSignSearchOpen(false)}
-        onApplyQuery={(recognized, foundHits) => {
+        onApplyQuery={(recognized, foundHits, foundClosest) => {
           if (!selectedVideo) {
             setQuery(recognized);
             setHits(foundHits);
+            setClosestSigns(foundClosest ?? []);
           }
         }}
         onJumpToHit={(hit) => openVideoAt(hit.video_id, hit.start_time)}

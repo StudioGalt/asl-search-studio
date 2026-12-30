@@ -65,10 +65,26 @@ export interface SearchHit {
   matched_terms: string[];
 }
 
+export interface ClosestSignMatch {
+  entry_id: string;
+  lemma_id: string;
+  word: string;
+  similarity: number;
+  handshape: string;
+  non_dominant_handshape: string;
+  location: string;
+  movement: string;
+  sign_type: string;
+  lexical_class: string;
+  source: string;
+  library_hits: number;
+}
+
 export interface SearchResponse {
   query: string;
   total_hits: number;
   hits: SearchHit[];
+  closest_signs?: ClosestSignMatch[];
 }
 
 export interface SignSearchResponse {
@@ -79,6 +95,7 @@ export interface SignSearchResponse {
   duration_seconds: number;
   total_hits: number;
   hits: SearchHit[];
+  closest_signs?: ClosestSignMatch[];
 }
 
 export interface HealthInfo {

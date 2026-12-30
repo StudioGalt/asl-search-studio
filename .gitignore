@@ -22,6 +22,7 @@ Thumbs.db
 .DS_Store
 
 # Runtime generated media/cache (demo_media & thumbnails auto-regenerate on boot)
+demo_output/
 backend/data/uploads/
 backend/data/temp/
 backend/data/demo_media/
@@ -30,3 +31,5 @@ backend/data/*.mp4
 backend/data/*.webm
 backend/data/*.mov
 backend/data/last_smoke_test.json
+backend/data/asl_lex_signdata.csv
+backend/data/custom_dictionary.txt

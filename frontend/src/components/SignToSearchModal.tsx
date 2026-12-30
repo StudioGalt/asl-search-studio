@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Camera, Film, Loader2, Search, Square, Upload, Video, X } from "lucide-react";
 import { signToSearch } from "../api";
-import type { SearchHit, SignSearchResponse } from "../types";
+import type { ClosestSignMatch, SearchHit, SignSearchResponse } from "../types";
 import { formatTime } from "../utils";
 
 interface SignToSearchModalProps {
@@ -9,7 +9,7 @@ interface SignToSearchModalProps {
   videoId?: string;
   maxSeconds?: number;
   onClose: () => void;
-  onApplyQuery: (query: string, hits: SearchHit[]) => void;
+  onApplyQuery: (query: string, hits: SearchHit[], closest?: ClosestSignMatch[]) => void;
   onJumpToHit: (hit: SearchHit) => void;
 }
 
@@ -189,7 +189,7 @@ export const SignToSearchModal: React.FC<SignToSearchModalProps> = ({
     try {
       const res = await signToSearch(blob, videoId);
       setResult(res);
-      onApplyQuery(res.recognized_query, res.hits);
+      onApplyQuery(res.recognized_query, res.hits, res.closest_signs);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Sign-to-Search failed");
     } finally {
@@ -431,6 +431,22 @@ export const SignToSearchModal: React.FC<SignToSearchModalProps> = ({
               <p className="text-base font-medium text-white">
                 &ldquo;{result.recognized_query || "(no signing detected)"}&rdquo;
               </p>
+
+              {result.closest_signs && result.closest_signs.length > 0 && (
+                <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                  <span className="text-slate-400">Closest ASL-LEX signs:</span>
+                  {result.closest_signs.slice(0, 4).map((sign) => (
+                    <span
+                      key={sign.entry_id}
+                      className="rounded-md border border-indigo-500/35 bg-indigo-500/10 px-2 py-0.5 font-semibold text-indigo-200"
+                    >
+                      {sign.word.toUpperCase()}
+                      {sign.handshape ? ` · ${sign.handshape}` : ""}
+                      {sign.location ? ` · ${sign.location}` : ""}
+                    </span>
+                  ))}
+                </div>
+              )}
 
               {result.hits.length === 0 ? (
                 <p className="text-sm text-slate-400">

@@ -9,6 +9,7 @@ if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
 from services.chapters import generate_chapters
+from services.dictionary import asl_lex
 from services.exporters import export_srt, export_vtt, export_youtube_chapters
 from services.search import search_library
 from services.sign_speak import normalize_translation_payload
@@ -138,6 +139,25 @@ class CoreBackendTests(unittest.TestCase):
         self.assertEqual(norm["segments"][0]["id"], "seg_2d9acbd7ac114877abea1bc1e5ec4c9a")
         self.assertAlmostEqual(norm["segments"][0]["start_time"], 3.32)
         self.assertAlmostEqual(norm["segments"][0]["end_time"], 6.8)
+
+    def test_asl_lex_closest_word_handles_typos_inflections_and_synonyms(self) -> None:
+        status = asl_lex.status()
+        self.assertTrue(status["loaded"])
+        self.assertGreater(status["count"], 2000)
+
+        # Inflected Sign-to-Search output ("Families.") -> matches ASL-LEX "family"
+        fam_matches = asl_lex.find_closest("Families.", limit=5)
+        self.assertTrue(fam_matches)
+        self.assertEqual(fam_matches[0]["word"].lower(), "family")
+        self.assertTrue(fam_matches[0]["handshape"])
+
+        # Typo / OCR error ("familys") -> finds "family"
+        typo_matches = asl_lex.find_closest("familys", limit=5)
+        self.assertTrue(any(m["word"].lower() == "family" for m in typo_matches))
+
+        # Semantic synonym ("vehicle") -> surfaces "car" / "drive"
+        syn_matches = asl_lex.find_closest("vehicle", limit=6)
+        self.assertTrue(any(m["word"].lower() in {"car", "drive"} for m in syn_matches))
 
 
 if __name__ == "__main__":

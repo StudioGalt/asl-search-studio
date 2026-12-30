@@ -12,6 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from config import DEMO_MEDIA_DIR, TEMP_DIR, THUMBNAILS_DIR, UPLOADS_DIR, settings
 from models import (
     Chapter,
+    ClosestSignMatch,
     SearchHit,
     SearchResponse,
     Segment,
@@ -21,6 +22,7 @@ from models import (
     VideoRecord,
 )
 from services.chapters import generate_chapters
+from services.dictionary import asl_lex
 from services.exporters import export_json, export_srt, export_vtt, export_youtube_chapters
 from services.search import search_library
 from services.sign_speak import SignSpeakError, sign_speak_client
@@ -314,15 +316,33 @@ async def export_captions(video_id: str, fmt: str) -> PlainTextResponse:
     raise HTTPException(status_code=400, detail="Supported export formats: srt, vtt, youtube, json")
 
 
+@app.get("/api/dictionary/status")
+async def dictionary_status() -> dict:
+    return asl_lex.status()
+
+
+@app.get("/api/dictionary/closest", response_model=list[ClosestSignMatch])
+async def dictionary_closest(
+    q: str = Query(..., min_length=1),
+    video_id: str | None = Query(default=None),
+    limit: int = Query(default=6, ge=1, le=20),
+) -> list[ClosestSignMatch]:
+    raw = asl_lex.find_closest(q, videos=store.list_videos(), video_id=video_id, limit=limit)
+    return [ClosestSignMatch(**item) for item in raw]
+
+
 @app.get("/api/search", response_model=SearchResponse)
 async def search_videos(
     q: str = Query(..., min_length=1),
     video_id: str | None = Query(default=None),
     limit: int = Query(default=25, ge=1, le=100),
 ) -> SearchResponse:
-    raw_hits = search_library(store.list_videos(), query=q, video_id=video_id, limit=limit)
+    videos = store.list_videos()
+    raw_hits = search_library(videos, query=q, video_id=video_id, limit=limit)
     hits = [SearchHit(**h) for h in raw_hits]
-    return SearchResponse(query=q, total_hits=len(hits), hits=hits)
+    raw_closest = asl_lex.find_closest(q, videos=videos, video_id=video_id, limit=6)
+    closest = [ClosestSignMatch(**item) for item in raw_closest]
+    return SearchResponse(query=q, total_hits=len(hits), hits=hits, closest_signs=closest)
 
 
 @app.post("/api/search/sign", response_model=SignSearchResponse)
@@ -371,12 +391,19 @@ async def sign_to_search(
 
         recognized_query = (result.get("translation") or "").strip()
         confidence = float(result.get("confidence") or 0.0)
+        videos = store.list_videos()
         raw_hits = (
-            search_library(store.list_videos(), query=recognized_query, video_id=video_id, limit=20)
+            search_library(videos, query=recognized_query, video_id=video_id, limit=20)
             if recognized_query
             else []
         )
         hits = [SearchHit(**h) for h in raw_hits]
+        raw_closest = (
+            asl_lex.find_closest(recognized_query, videos=videos, video_id=video_id, limit=6)
+            if recognized_query
+            else []
+        )
+        closest = [ClosestSignMatch(**item) for item in raw_closest]
 
         return SignSearchResponse(
             recognized_query=recognized_query,
@@ -386,6 +413,7 @@ async def sign_to_search(
             duration_seconds=round(duration, 2),
             total_hits=len(hits),
             hits=hits,
+            closest_signs=closest,
         )
     except SignSpeakError as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc
