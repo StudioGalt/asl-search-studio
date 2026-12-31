@@ -2,6 +2,8 @@
 
 **`Ctrl+F`, Auto-Chapters, Deaf-Creator Caption Studio, and Sign-to-Search for ASL Videos** — built for **The IRIS 5 Hackathon: Build with Sign-Speak**.
 
+> **Demo Video (2m 42s, Captioned):** [Watch on YouTube](https://youtu.be/jAIr8M8t4c0)
+
 Spoken videos have instant transcripts, `Ctrl+F` search, auto-chapters, and caption editors. Long-form American Sign Language (ASL) videos usually do not—forcing Deaf viewers to scrub blindly to find a topic and Deaf creators to transcribe captions by hand. **ASL Search Studio** bridges that gap end-to-end using **Sign-Speak IRIS 5**.
 
 ---
